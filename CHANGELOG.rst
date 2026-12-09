@@ -7,6 +7,29 @@ foursight-smaht
 Change Log
 ----------
 
+0.10.0
+======
+* Replace the ``<env-name>`` template ``chalicelib_smaht/check_setup.json`` and its ``-local`` /
+  ``-smaht-wolf`` variants with one complete, tracked check setup per AWS account:
+
+  * ``chalicelib_smaht/check_setups/smaht-dev.json`` (envs ``smaht-wolf`` and ``smaht-devtest``):
+    the setup deployed on smaht-wolf, with ``display`` set to ``smaht-wolf`` (was a leftover
+    ``staging``) and manual-only checks on ``all``, so they can also be run on ``smaht-devtest``.
+    No checks run automatically on ``smaht-devtest``; opt a check in with a ``smaht-devtest`` entry.
+  * ``chalicelib_smaht/check_setups/smaht-prod.json`` (envs ``data`` and ``staging``): the setup
+    deployed on smaht-prod, plus ``check_suggested_enum_values``.
+
+  A deployment (4dn-cloud-infra) or ``make check-setup`` (for ``chalice local``) copies the chosen
+  file to an untracked ``check_setup.json`` with foursight-core's ``foursight-resolve-check-setup``.
+* Add ``make check-setup [NAME=smaht-dev | FILE=path]``, writing ``chalicelib_local/check_setup.json``
+  (now gitignored). ``FILE`` uses an alternate file for testing. Without either, it uses
+  ``FOURSIGHT_CHECK_SETUP_NAME``.
+* Add ``tests/test_check_setups.py``: each file validates, names only its own account's envs, and
+  lists every chalicelib_smaht check unless it is in that file's ``LEFT_OUT`` set.
+* Remove the unused ``vars.CHECK_SETUP_FILE``.
+* Require foursight-core 5.11.0 (``check_setup_resolver``); temporarily pinned to the PR commit.
+
+
 0.9.9
 ======
 * Add ``check_suggested_enum_values`` audit check (ported from Fourfront foursight, without the unused action):

@@ -4,7 +4,7 @@
         "group": "Elasticsearch Checks",
         "schedule": {
             "manual_checks": {
-                "smaht-wolf": {
+                "all": {
                     "kwargs": {
                         "primary": true
                     }
@@ -12,7 +12,7 @@
             }
         },
         "display": [
-            "staging"
+            "data"
         ]
     },
     "status_of_elasticsearch_indices": {
@@ -23,7 +23,7 @@
         ],
         "schedule": {
             "manual_checks": {
-                "smaht-wolf": {
+                "all": {
                     "kwargs": {
                         "primary": true
                     }
@@ -31,7 +31,7 @@
             }
         },
         "display": [
-            "staging"
+            "data"
         ]
     },
     "indexing_records": {
@@ -42,7 +42,7 @@
         ],
         "schedule": {
             "manual_checks": {
-                "smaht-wolf": {
+                "all": {
                     "kwargs": {
                         "primary": true
                     }
@@ -50,7 +50,7 @@
             }
         },
         "display": [
-            "staging"
+            "data"
         ]
     },
     "page_children_routes": {
@@ -58,7 +58,7 @@
         "group": "Audit Checks",
         "schedule": {
             "monthly_checks": {
-                "smaht-wolf": {
+                "all": {
                     "kwargs": {
                         "primary": true
                     }
@@ -66,7 +66,7 @@
             }
         },
         "display": [
-            "staging"
+            "data"
         ]
     },
     "check_validation_errors": {
@@ -74,7 +74,7 @@
         "group": "Audit Checks",
         "schedule": {
             "monthly_checks": {
-                "smaht-wolf": {
+                "all": {
                     "kwargs": {
                         "primary": true
                     }
@@ -82,7 +82,7 @@
             }
         },
         "display": [
-            "staging"
+            "data"
         ]
     },
     "metawfrs_to_run": {
@@ -90,7 +90,7 @@
         "group": "Pipeline Checks",
         "schedule": {
             "fifteen_min_checks": {
-                "smaht-wolf": {
+                "data": {
                     "kwargs": {
                         "primary": true,
                         "queue_action": "prod"
@@ -100,7 +100,7 @@
             }
         },
         "display": [
-            "staging"
+            "data"
         ]
     },
     "metawfrs_to_checkstatus": {
@@ -108,7 +108,7 @@
         "group": "Pipeline Checks",
         "schedule": {
             "fifteen_min_checks_3": {
-                "smaht-wolf": {
+                "data": {
                     "kwargs": {
                         "primary": true,
                         "queue_action": "prod"
@@ -118,7 +118,7 @@
             }
         },
         "display": [
-            "staging"
+            "data"
         ]
     },
     "spot_failed_metawfrs": {
@@ -126,7 +126,7 @@
         "group": "Pipeline Checks",
         "schedule": {
             "fifteen_min_checks_2": {
-                "smaht-wolf": {
+                "data": {
                     "kwargs": {
                         "primary": true,
                         "queue_action": "prod"
@@ -136,7 +136,7 @@
             }
         },
         "display": [
-            "staging"
+            "data"
         ]
     },
     "failed_metawfrs": {
@@ -144,7 +144,7 @@
         "group": "Pipeline Checks",
         "schedule": {
             "manual_checks": {
-                "smaht-wolf": {
+                "data": {
                     "kwargs": {
                         "primary": true
                     }
@@ -152,40 +152,7 @@
             }
         },
         "display": [
-            "staging"
-        ]
-    },
-    "find_meta_workflow_runs_requiring_output_linktos": {
-        "title": "MetaWorkflowRuns to PATCH output files",
-        "group": "Pipeline Checks",
-        "schedule": {
-            "hourly_checks_2": {
-                "smaht-wolf": {
-                    "kwargs": {
-                        "primary": true,
-                        "queue_action": "prod"
-                    }
-                }
-            }
-        },
-        "display": [
-            "staging"
-        ]
-    },
-    "find_meta_workflow_runs_with_linkto_errors": {
-        "title": "MetaWorkflowRuns with output file PATCH errors",
-        "group": "Pipeline Checks",
-        "schedule": {
-            "manual_checks": {
-                "smaht-wolf": {
-                    "kwargs": {
-                        "primary": true
-                    }
-                }
-            }
-        },
-        "display": [
-            "staging"
+            "data"
         ]
     },
     "find_meta_workflow_runs_to_kill": {
@@ -193,7 +160,7 @@
         "group": "Pipeline Checks",
         "schedule": {
             "manual_checks": {
-                "smaht-wolf": {
+                "data": {
                     "kwargs": {
                         "primary": true
                     }
@@ -201,23 +168,7 @@
             }
         },
         "display": [
-            "staging"
-        ]
-    },
-    "find_sample_for_meta_workflow": {
-        "title": "Create MetaWorkflowRun from Sample",
-        "group": "Pipeline Checks",
-        "schedule": {
-            "manual_checks": {
-                "smaht-wolf": {
-                    "kwargs": {
-                        "primary": true
-                    }
-                }
-            }
-        },
-        "display": [
-            "staging"
+            "data"
         ]
     },
     "find_meta_workflow_runs_with_quality_metric_failure": {
@@ -225,7 +176,7 @@
         "group": "Pipeline Checks",
         "schedule": {
             "manual_checks": {
-                "smaht-wolf": {
+                "data": {
                     "kwargs": {
                         "primary": true
                     }
@@ -233,7 +184,26 @@
             }
         },
         "display": [
-            "staging"
+            "data"
+        ]
+    },
+    "md5run_status": {
+        "title": "MD5 runs",
+        "group": "Pipeline Checks",
+        "schedule": {
+            "hourly_checks": {
+                "data": {
+                    "kwargs": {
+                        "max_files": 300,
+                        "primary": true,
+                        "queue_action": "prod"
+                    },
+                    "dependencies": []
+                }
+            }
+        },
+        "display": [
+            "data"
         ]
     },
     "elastic_search_space": {
@@ -241,7 +211,7 @@
         "group": "Elasticsearch Checks",
         "schedule": {
             "manual_checks": {
-                "smaht-wolf": {
+                "all": {
                     "kwargs": {
                         "primary": true
                     },
@@ -250,7 +220,7 @@
             }
         },
         "display": [
-            "staging"
+            "data"
         ]
     },
     "elasticsearch_s3_count_diff": {
@@ -258,7 +228,7 @@
         "group": "Elasticsearch Checks",
         "schedule": {
             "monthly_checks": {
-                "smaht-wolf": {
+                "all": {
                     "kwargs": {
                         "primary": true
                     }
@@ -266,7 +236,7 @@
             }
         },
         "display": [
-            "staging"
+            "data"
         ]
     },
     "clean_s3_es_checks": {
@@ -274,7 +244,7 @@
         "group": "System Checks",
         "schedule": {
             "manual_checks": {
-                "smaht-wolf": {
+                "all": {
                     "kwargs": {
                         "primary": true
                     },
@@ -283,7 +253,7 @@
             }
         },
         "display": [
-            "staging"
+            "data"
         ]
     },
     "snapshot_rds": {
@@ -291,7 +261,7 @@
         "group": "System Checks",
         "schedule": {
             "monthly_checks": {
-                "smaht-wolf": {
+                "all": {
                     "kwargs": {
                         "primary": true
                     },
@@ -300,7 +270,24 @@
             }
         },
         "display": [
-            "staging"
+            "data"
+        ]
+    },
+    "check_long_running_ec2s": {
+        "title": "Check Long-Running EC2s",
+        "group": "System Checks",
+        "schedule": {
+            "morning_checks": {
+                "all": {
+                    "dependencies": [],
+                    "kwargs": {
+                        "primary": true
+                    }
+                }
+            }
+        },
+        "display": [
+            "data"
         ]
     },
     "ecs_status": {
@@ -308,7 +295,7 @@
         "group": "ECS Checks",
         "schedule": {
             "manual_checks": {
-                "smaht-wolf": {
+                "all": {
                     "kwargs": {
                         "primary": true
                     },
@@ -317,7 +304,7 @@
             }
         },
         "display": [
-            "staging"
+            "data"
         ]
     },
     "ecs_task_listing": {
@@ -325,7 +312,7 @@
         "group": "ECS Checks",
         "schedule": {
             "manual_checks": {
-                "smaht-wolf": {
+                "all": {
                     "kwargs": {
                         "primary": true
                     },
@@ -334,7 +321,7 @@
             }
         },
         "display": [
-            "staging"
+            "data"
         ]
     },
     "trigger_codebuild_run": {
@@ -342,7 +329,7 @@
         "group": "ECS Checks",
         "schedule": {
             "manual_checks": {
-                "smaht-wolf": {
+                "all": {
                     "kwargs": {
                         "primary": true
                     },
@@ -351,7 +338,7 @@
             }
         },
         "display": [
-            "staging"
+            "data"
         ]
     },
     "update_ecs_application_versions": {
@@ -359,7 +346,7 @@
         "group": "ECS Checks",
         "schedule": {
             "manual_checks": {
-                "smaht-wolf": {
+                "all": {
                     "kwargs": {
                         "primary": true
                     },
@@ -368,7 +355,7 @@
             }
         },
         "display": [
-            "staging"
+            "data"
         ]
     },
     "scale_ecs_service": {
@@ -376,7 +363,7 @@
         "group": "ECS Checks",
         "schedule": {
             "manual_checks": {
-                "smaht-wolf": {
+                "all": {
                     "kwargs": {
                         "primary": true
                     },
@@ -385,7 +372,7 @@
             }
         },
         "display": [
-            "staging"
+            "data"
         ]
     },
     "check_file_lifecycle_status": {
@@ -393,9 +380,9 @@
         "group": "Lifecycle Checks",
         "schedule": {
             "hourly_checks": {
-                "smaht-wolf": {
+                "data": {
                     "kwargs": {
-                        "files_per_run": 100,
+                        "files_per_run": 500,
                         "max_checking_frequency": 14,
                         "first_check_after": 14,
                         "queue_action": "prod"
@@ -405,7 +392,7 @@
             }
         },
         "display": [
-            "staging"
+            "data"
         ]
     },
     "check_deleted_files_lifecycle_status": {
@@ -413,9 +400,9 @@
         "group": "Lifecycle Checks",
         "schedule": {
             "hourly_checks": {
-                "smaht-wolf": {
+                "data": {
                     "kwargs": {
-                        "files_per_run": 50,
+                        "files_per_run": 100,
                         "check_after": 14,
                         "queue_action": "prod"
                     },
@@ -424,7 +411,7 @@
             }
         },
         "display": [
-            "staging"
+            "data"
         ]
     },
     "access_key_status": {
@@ -432,7 +419,7 @@
         "group": "Maintenance Checks",
         "schedule": {
             "morning_checks": {
-                "smaht-wolf": {
+                "all": {
                     "kwargs": {
                         "primary": true,
                         "queue_action": "prod"
@@ -441,7 +428,7 @@
             }
         },
         "display": [
-            "staging"
+            "data"
         ]
     },
     "rollback_application_version": {
@@ -449,7 +436,7 @@
         "group": "Maintenance Checks",
         "schedule": {
             "fifteen_min_checks": {
-                "smaht-wolf": {
+                "all": {
                     "kwargs": {
                         "primary": true
                     }
@@ -457,7 +444,7 @@
             }
         },
         "display": [
-            "staging"
+            "data"
         ]
     },
     "datastore_status": {
@@ -465,7 +452,7 @@
         "group": "Maintenance Checks",
         "schedule": {
             "manual_checks": {
-                "smaht-wolf": {
+                "all": {
                     "kwargs": {
                         "primary": true
                     },
@@ -474,7 +461,7 @@
             }
         },
         "display": [
-            "staging"
+            "data"
         ]
     },
     "scale_rds": {
@@ -482,7 +469,7 @@
         "group": "Maintenance Checks",
         "schedule": {
             "manual_checks": {
-                "smaht-wolf": {
+                "all": {
                     "kwargs": {
                         "primary": true
                     },
@@ -491,7 +478,7 @@
             }
         },
         "display": [
-            "staging"
+            "data"
         ]
     },
     "scale_elasticsearch": {
@@ -499,7 +486,7 @@
         "group": "Maintenance Checks",
         "schedule": {
             "manual_checks": {
-                "smaht-wolf": {
+                "all": {
                     "kwargs": {
                         "primary": true
                     },
@@ -508,7 +495,7 @@
             }
         },
         "display": [
-            "staging"
+            "data"
         ]
     },
     "invoke_ecs_task": {
@@ -516,7 +503,7 @@
         "group": "ECS Checks",
         "schedule": {
             "manual_checks": {
-                "smaht-wolf": {
+                "all": {
                     "kwargs": {
                         "primary": true
                     },
@@ -525,7 +512,125 @@
             }
         },
         "display": [
-            "staging"
+            "data"
+        ]
+    },
+    "check_submitted_md5": {
+        "title": "Checks Submitted MD5 Consistency",
+        "group": "Audit Checks",
+        "schedule": {
+            "morning_checks_1": {
+                "data": {
+                    "kwargs": {
+                        "primary": true
+                    },
+                    "dependencies": []
+                }
+            }
+        },
+        "display": [
+            "data"
+        ]
+    },
+    "check_for_new_submissions": {
+        "title": "Checks For New Submissions",
+        "group": "Audit Checks",
+        "schedule": {
+            "monday_checks": {
+                "data": {
+                    "kwargs": {
+                        "primary": true
+                    },
+                    "dependencies": []
+                }
+            }
+        },
+        "display": [
+            "data"
+        ]
+    },
+    "check_tissue_sample_properties": {
+        "title": "Check Tissue Sample properties",
+        "group": "Audit Checks",
+        "schedule": {
+            "monday_checks": {
+                "data": {
+                    "kwargs": {
+                        "primary": true
+                    },
+                    "dependencies": []
+                }
+            }
+        },
+        "display": [
+            "data"
+        ]
+    },
+    "check_suggested_enum_values": {
+        "title": "Check fields with suggested enum",
+        "group": "Audit Checks",
+        "schedule": {
+            "monday_checks": {
+                "data": {
+                    "kwargs": {
+                        "primary": true
+                    },
+                    "dependencies": []
+                }
+            }
+        },
+        "display": [
+            "data"
+        ]
+    },
+    "sync_tpc_tissue_sample_metadata": {
+        "title": "Sync TPC metadata to non-TPC tissue samples",
+        "group": "Audit Checks",
+        "schedule": {
+            "manual_checks": {
+                "all": {
+                    "kwargs": {
+                        "primary": true
+                    }
+                }
+            }
+        },
+        "display": [
+            "data"
+        ]
+    },
+    "untagged_donors_with_released_files": {
+        "title": "Check for untagged donors with released files",
+        "group": "Audit Checks",
+        "schedule": {
+            "morning_checks": {
+                "data": {
+                    "kwargs": {
+                        "primary": true,
+                        "queue_action": "prod"
+                    },
+                    "dependencies": []
+                }
+            }
+        },
+        "display": [
+            "data"
+        ]
+    },
+    "prepare_pub_metadata": {
+        "title": "Check to retrieve Publication Metadata",
+        "group": "Audit Checks",
+        "schedule": {
+            "manual_checks": {
+                "all": {
+                    "kwargs": {
+                        "primary": true
+                    }
+                }
+            }
+        },
+        "display": [
+            "data"
         ]
     }
 }

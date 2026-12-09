@@ -803,38 +803,42 @@ files = [
 
 [[package]]
 name = "foursight-core"
-version = "5.10.5"
+version = "5.11.0"
 description = "Serverless Chalice Application for Monitoring"
 category = "main"
 optional = false
-python-versions = "<3.13,>=3.10"
-files = [
-    {file = "foursight_core-5.10.5-py3-none-any.whl", hash = "sha256:a16e71de7b7f0edc3e1770b3fbadafb7d4aadffaa5cf3da1da6f0cd8dea88a52"},
-    {file = "foursight_core-5.10.5.tar.gz", hash = "sha256:42cd28ac763f9dfbd2e0ef2d91ed67ea9dd502dd6c430c3e345fd7a166936099"},
-]
+python-versions = ">=3.10,<3.13"
+files = []
+develop = false
 
 [package.dependencies]
-boto3 = ">=1.43.58,<2.0.0"
-botocore = ">=1.43.58,<2.0.0"
-click = ">=7.1.2,<8.0.0"
-cron-descriptor = ">=1.2.31,<2.0.0"
-cryptography = ">=43.0.1,<44.0.0"
-dcicutils = ">=8.19.0,<9.0.0"
+boto3 = "^1.43.58"
+botocore = "^1.43.58"
+click = "^7.1.2"
+cron-descriptor = "^1.2.31"
+cryptography = "^43.0.1"
+dcicutils = "^8.19.0"
 elasticsearch = "7.13.4"
-elasticsearch-dsl = ">=7.0.0,<8.0.0"
+elasticsearch-dsl = "^7.0.0"
 geocoder = "1.38.1"
-gitpython = ">=3.2.0,<4.0.0"
-google = ">=3.0.0,<4.0.0"
-google-api-python-client = ">=1.12.5,<2.0.0"
-google-auth-oauthlib = ">=0.7.0,<0.8.0"
-Jinja2 = ">=3.1.2,<4.0.0"
-MarkupSafe = ">=2.1.3,<3.0.0"
-pyDes = ">=2.0.1,<3.0.0"
-PyJWT = ">=2.8.0,<3.0.0"
+gitpython = "^3.2.0,<4.0.0"
+google = "^3.0.0"
+google-api-python-client = "^1.12.5"
+google-auth-oauthlib = "^0.7.0"
+Jinja2 = "^3.1.2"
+MarkupSafe = "^2.1.3"
+pyDes = "^2.0.1"
+PyJWT = "^2.8.0"
 pytz = ">=2020.1"
-redis = ">=4.5.1,<5.0.0"
+redis = "^4.5.1"
 toml = ">=0.10.2,<1"
-tzlocal = ">=5.0.1,<6.0.0"
+tzlocal = "^5.0.1"
+
+[package.source]
+type = "git"
+url = "https://github.com/4dn-dcic/foursight-core.git"
+reference = "785e4518"
+resolved_reference = "785e4518a1c4993262a8f7325de6f270a9b30ab1"
 
 [[package]]
 name = "future"
@@ -2933,4 +2937,4 @@ testing = ["coverage[toml]", "zope.event", "zope.testing"]
 [metadata]
 lock-version = "2.0"
 python-versions = ">=3.10,<3.13"
-content-hash = "d532cae67503b857dc2e6d3fb49d6775f401523b425f243adb1ea75352ee7e58"
+content-hash = "3a1547e67d03c5080d4732a42fadc185f7879b086a25385ea144d2ced4981502"

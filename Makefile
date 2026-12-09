@@ -16,6 +16,11 @@ update:
 test:
 	pytest -vv tests
 
+check-setup:  # resolve an account check setup for chalice local: make check-setup [NAME=smaht-dev | FILE=path]
+	poetry run foursight-resolve-check-setup --package chalicelib_smaht \
+		$(if $(FILE),--file $(FILE),$(if $(NAME),--name $(NAME))) \
+		--out chalicelib_local/check_setup.json $(ARGS)
+
 publish:
 	# New Python based publish script in dcicutils (2023-04-25).
 	poetry run publish-to-pypi
@@ -32,6 +37,7 @@ info:
 	   $(info - Use 'make configure' to install poetry, though 'make build' will do it automatically.)
 	   $(info - Use 'make build' to install dependencies using poetry.)
 	   $(info - Use 'make test' to run tests with the normal options we use on travis)
+	   $(info - Use 'make check-setup NAME=smaht-dev' (or FILE=path) to resolve a check setup for chalice local.)
 	   $(info - Use 'make publish' to publish this library manually.)
 	   $(info - Use 'make update' to update dependencies)
 	   $(info - Use 'make deploy-dev' to deploy the foursight-cgap dev stage in the main account.)
