@@ -12,7 +12,7 @@
             }
         },
         "display": [
-            "<env-name>"
+            "smaht-wolf"
         ]
     },
     "status_of_elasticsearch_indices": {
@@ -31,7 +31,7 @@
             }
         },
         "display": [
-            "<env-name>"
+            "smaht-wolf"
         ]
     },
     "indexing_records": {
@@ -50,7 +50,7 @@
             }
         },
         "display": [
-            "<env-name>"
+            "smaht-wolf"
         ]
     },
     "page_children_routes": {
@@ -58,7 +58,7 @@
         "group": "Audit Checks",
         "schedule": {
             "monthly_checks": {
-                "all": {
+                "smaht-wolf": {
                     "kwargs": {
                         "primary": true
                     }
@@ -66,7 +66,7 @@
             }
         },
         "display": [
-            "<env-name>"
+            "smaht-wolf"
         ]
     },
     "check_validation_errors": {
@@ -74,6 +74,76 @@
         "group": "Audit Checks",
         "schedule": {
             "monthly_checks": {
+                "smaht-wolf": {
+                    "kwargs": {
+                        "primary": true
+                    }
+                }
+            }
+        },
+        "display": [
+            "smaht-wolf"
+        ]
+    },
+    "metawfrs_to_run": {
+        "title": "MetaWorkflowRuns to run",
+        "group": "Pipeline Checks",
+        "schedule": {
+            "fifteen_min_checks": {
+                "smaht-wolf": {
+                    "kwargs": {
+                        "primary": true,
+                        "queue_action": "prod"
+                    },
+                    "dependencies": []
+                }
+            }
+        },
+        "display": [
+            "smaht-wolf"
+        ]
+    },
+    "metawfrs_to_checkstatus": {
+        "title": "MetaWorkflowRuns to check status",
+        "group": "Pipeline Checks",
+        "schedule": {
+            "fifteen_min_checks_3": {
+                "smaht-wolf": {
+                    "kwargs": {
+                        "primary": true,
+                        "queue_action": "prod"
+                    },
+                    "dependencies": []
+                }
+            }
+        },
+        "display": [
+            "smaht-wolf"
+        ]
+    },
+    "spot_failed_metawfrs": {
+        "title": "Spot-failed MetaWorkflowRuns",
+        "group": "Pipeline Checks",
+        "schedule": {
+            "fifteen_min_checks_2": {
+                "smaht-wolf": {
+                    "kwargs": {
+                        "primary": true,
+                        "queue_action": "prod"
+                    },
+                    "dependencies": []
+                }
+            }
+        },
+        "display": [
+            "smaht-wolf"
+        ]
+    },
+    "failed_metawfrs": {
+        "title": "Failed MetaWorkflowRuns",
+        "group": "Pipeline Checks",
+        "schedule": {
+            "manual_checks": {
                 "all": {
                     "kwargs": {
                         "primary": true
@@ -82,77 +152,7 @@
             }
         },
         "display": [
-            "<env-name>"
-        ]
-    },
-    "metawfrs_to_run": {
-        "title": "MetaWorkflowRuns to run",
-        "group": "Pipeline Checks",
-        "schedule": {
-            "fifteen_min_checks": {
-                "<env-name>": {
-                    "kwargs": {
-                        "primary": true,
-                        "queue_action": "prod"
-                    },
-                    "dependencies": []
-                }
-            }
-        },
-        "display": [
-            "<env-name>"
-        ]
-    },
-    "metawfrs_to_checkstatus": {
-        "title": "MetaWorkflowRuns to check status",
-        "group": "Pipeline Checks",
-        "schedule": {
-            "fifteen_min_checks_3": {
-                "<env-name>": {
-                    "kwargs": {
-                        "primary": true,
-                        "queue_action": "prod"
-                    },
-                    "dependencies": []
-                }
-            }
-        },
-        "display": [
-            "<env-name>"
-        ]
-    },
-    "spot_failed_metawfrs": {
-        "title": "Spot-failed MetaWorkflowRuns",
-        "group": "Pipeline Checks",
-        "schedule": {
-            "fifteen_min_checks_2": {
-                "<env-name>": {
-                    "kwargs": {
-                        "primary": true,
-                        "queue_action": "prod"
-                    },
-                    "dependencies": []
-                }
-            }
-        },
-        "display": [
-            "<env-name>"
-        ]
-    },
-    "failed_metawfrs": {
-        "title": "Failed MetaWorkflowRuns",
-        "group": "Pipeline Checks",
-        "schedule": {
-            "manual_checks": {
-                "<env-name>": {
-                    "kwargs": {
-                        "primary": true
-                    }
-                }
-            }
-        },
-        "display": [
-            "<env-name>"
+            "smaht-wolf"
         ]
     },
     "find_meta_workflow_runs_to_kill": {
@@ -160,7 +160,7 @@
         "group": "Pipeline Checks",
         "schedule": {
             "manual_checks": {
-                "<env-name>": {
+                "all": {
                     "kwargs": {
                         "primary": true
                     }
@@ -168,7 +168,7 @@
             }
         },
         "display": [
-            "<env-name>"
+            "smaht-wolf"
         ]
     },
     "find_meta_workflow_runs_with_quality_metric_failure": {
@@ -176,7 +176,7 @@
         "group": "Pipeline Checks",
         "schedule": {
             "manual_checks": {
-                "<env-name>": {
+                "all": {
                     "kwargs": {
                         "primary": true
                     }
@@ -184,26 +184,7 @@
             }
         },
         "display": [
-            "<env-name>"
-        ]
-    },
-    "md5run_status": {
-        "title": "MD5 runs",
-        "group": "Pipeline Checks",
-        "schedule": {
-            "hourly_checks": {
-                "<env-name>": {
-                    "kwargs": {
-                        "max_files": 300,
-                        "primary": true,
-                        "queue_action": "prod"
-                    },
-                    "dependencies": []
-                }
-            }
-        },
-        "display": [
-            "<env-name>"
+            "smaht-wolf"
         ]
     },
     "elastic_search_space": {
@@ -220,7 +201,7 @@
             }
         },
         "display": [
-            "<env-name>"
+            "smaht-wolf"
         ]
     },
     "elasticsearch_s3_count_diff": {
@@ -228,7 +209,7 @@
         "group": "Elasticsearch Checks",
         "schedule": {
             "monthly_checks": {
-                "all": {
+                "smaht-wolf": {
                     "kwargs": {
                         "primary": true
                     }
@@ -236,7 +217,7 @@
             }
         },
         "display": [
-            "<env-name>"
+            "smaht-wolf"
         ]
     },
     "clean_s3_es_checks": {
@@ -253,7 +234,7 @@
             }
         },
         "display": [
-            "<env-name>"
+            "smaht-wolf"
         ]
     },
     "snapshot_rds": {
@@ -261,7 +242,7 @@
         "group": "System Checks",
         "schedule": {
             "monthly_checks": {
-                "all": {
+                "smaht-wolf": {
                     "kwargs": {
                         "primary": true
                     },
@@ -270,24 +251,7 @@
             }
         },
         "display": [
-            "<env-name>"
-        ]
-    },
-    "check_long_running_ec2s": {
-        "title": "Check Long-Running EC2s",
-        "group": "System Checks",
-        "schedule": {
-            "morning_checks": {
-                "all": {
-                    "dependencies": [],
-                    "kwargs": {
-                        "primary": true
-                    }
-                }
-            }
-        },
-        "display": [
-            "<env-name>"
+            "smaht-wolf"
         ]
     },
     "ecs_status": {
@@ -304,7 +268,7 @@
             }
         },
         "display": [
-            "<env-name>"
+            "smaht-wolf"
         ]
     },
     "ecs_task_listing": {
@@ -321,7 +285,7 @@
             }
         },
         "display": [
-            "<env-name>"
+            "smaht-wolf"
         ]
     },
     "trigger_codebuild_run": {
@@ -338,7 +302,7 @@
             }
         },
         "display": [
-            "<env-name>"
+            "smaht-wolf"
         ]
     },
     "update_ecs_application_versions": {
@@ -355,7 +319,7 @@
             }
         },
         "display": [
-            "<env-name>"
+            "smaht-wolf"
         ]
     },
     "scale_ecs_service": {
@@ -372,7 +336,7 @@
             }
         },
         "display": [
-            "<env-name>"
+            "smaht-wolf"
         ]
     },
     "check_file_lifecycle_status": {
@@ -380,9 +344,9 @@
         "group": "Lifecycle Checks",
         "schedule": {
             "hourly_checks": {
-                "<env-name>": {
+                "smaht-wolf": {
                     "kwargs": {
-                        "files_per_run": 500,
+                        "files_per_run": 100,
                         "max_checking_frequency": 14,
                         "first_check_after": 14,
                         "queue_action": "prod"
@@ -392,7 +356,7 @@
             }
         },
         "display": [
-            "<env-name>"
+            "smaht-wolf"
         ]
     },
     "check_deleted_files_lifecycle_status": {
@@ -400,9 +364,9 @@
         "group": "Lifecycle Checks",
         "schedule": {
             "hourly_checks": {
-                "<env-name>": {
+                "smaht-wolf": {
                     "kwargs": {
-                        "files_per_run": 100,
+                        "files_per_run": 50,
                         "check_after": 14,
                         "queue_action": "prod"
                     },
@@ -411,7 +375,7 @@
             }
         },
         "display": [
-            "<env-name>"
+            "smaht-wolf"
         ]
     },
     "access_key_status": {
@@ -419,7 +383,7 @@
         "group": "Maintenance Checks",
         "schedule": {
             "morning_checks": {
-                "all": {
+                "smaht-wolf": {
                     "kwargs": {
                         "primary": true,
                         "queue_action": "prod"
@@ -428,7 +392,7 @@
             }
         },
         "display": [
-            "<env-name>"
+            "smaht-wolf"
         ]
     },
     "rollback_application_version": {
@@ -436,7 +400,7 @@
         "group": "Maintenance Checks",
         "schedule": {
             "fifteen_min_checks": {
-                "all": {
+                "smaht-wolf": {
                     "kwargs": {
                         "primary": true
                     }
@@ -444,7 +408,7 @@
             }
         },
         "display": [
-            "<env-name>"
+            "smaht-wolf"
         ]
     },
     "datastore_status": {
@@ -461,7 +425,7 @@
             }
         },
         "display": [
-            "<env-name>"
+            "smaht-wolf"
         ]
     },
     "scale_rds": {
@@ -478,7 +442,7 @@
             }
         },
         "display": [
-            "<env-name>"
+            "smaht-wolf"
         ]
     },
     "scale_elasticsearch": {
@@ -495,7 +459,7 @@
             }
         },
         "display": [
-            "<env-name>"
+            "smaht-wolf"
         ]
     },
     "invoke_ecs_task": {
@@ -512,125 +476,7 @@
             }
         },
         "display": [
-            "<env-name>"
-        ]
-    },
-    "check_submitted_md5": {
-        "title": "Checks Submitted MD5 Consistency",
-        "group": "Audit Checks",
-        "schedule": {
-            "morning_checks_1": {
-                "<env-name>": {
-                    "kwargs": {
-                        "primary": true
-                    },
-                    "dependencies": []
-                }
-            }
-        },
-        "display": [
-            "<env-name>"
-        ]
-    },
-    "check_for_new_submissions": {
-        "title": "Checks For New Submissions",
-        "group": "Audit Checks",
-        "schedule": {
-            "monday_checks": {
-                "<env-name>": {
-                    "kwargs": {
-                        "primary": true
-                    },
-                    "dependencies": []
-                }
-            }
-        },
-        "display": [
-            "<env-name>"
-        ]
-    },
-    "check_tissue_sample_properties": {
-        "title": "Check Tissue Sample properties",
-        "group": "Audit Checks",
-        "schedule": {
-            "monday_checks": {
-                "<env-name>": {
-                    "kwargs": {
-                        "primary": true
-                    },
-                    "dependencies": []
-                }
-            }
-        },
-        "display": [
-            "<env-name>"
-        ]
-    },
-    "check_suggested_enum_values": {
-        "title": "Check fields with suggested enum",
-        "group": "Audit Checks",
-        "schedule": {
-            "monday_checks": {
-                "<env-name>": {
-                    "kwargs": {
-                        "primary": true
-                    },
-                    "dependencies": []
-                }
-            }
-        },
-        "display": [
-            "<env-name>"
-        ]
-    },
-    "sync_tpc_tissue_sample_metadata": {
-        "title": "Sync TPC metadata to non-TPC tissue samples",
-        "group": "Audit Checks",
-        "schedule": {
-            "manual_checks": {
-                "all": {
-                    "kwargs": {
-                        "primary": true
-                    }
-                }
-            }
-        },
-        "display": [
-            "<env-name>"
-        ]
-    },
-    "untagged_donors_with_released_files": {
-        "title": "Check for untagged donors with released files",
-        "group": "Audit Checks",
-        "schedule": {
-            "morning_checks": {
-                "<env-name>": {
-                    "kwargs": {
-                        "primary": true,
-                        "queue_action": "prod"
-                    },
-                    "dependencies": []
-                }
-            }
-        },
-        "display": [
-            "<env-name>"
-        ]
-    },
-    "prepare_pub_metadata": {
-        "title": "Check to retrieve Publication Metadata",
-        "group": "Audit Checks",
-        "schedule": {
-            "manual_checks": {
-                "all": {
-                    "kwargs": {
-                        "primary": true
-                    }
-                }
-            }
-        },
-        "display": [
-            "<env-name>"
+            "smaht-wolf"
         ]
     }
 }

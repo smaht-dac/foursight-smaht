@@ -29,8 +29,9 @@ here, look upstream in `foursight-core`.
 - `chalicelib_smaht/` — the package (`package_name = 'chalicelib_smaht'`).
   - `check_schedules.py` — cron schedules per stage (`dev`/`prod`) and the
     `@schedule`-decorated lambda entry points + `check_runner`.
-  - `check_setup.json` — which checks are scheduled/displayed and their kwargs;
-    `.json-local` / `.json-smaht-wolf` are env-specific variants.
+  - `check_setups/smaht-dev.json`, `check_setups/smaht-prod.json` — the complete check
+    setup (schedules, displays, kwargs) for each AWS account, naming that account's envs
+    literally (dev account: smaht-wolf, smaht-devtest; prod account: data, staging).
   - `vars.py` — constants (`FOURSIGHT_PREFIX`, `CHECK_SETUP_FILE`).
   - `checks/*.py` — check + action bodies, grouped by concern: `audit_checks`,
     `ecs_checks`, `es_checks`, `lifecycle_checks`, `system_checks`,
@@ -53,6 +54,9 @@ here, look upstream in `foursight-core`.
 - Test: `make test` → `pytest -vv tests`. Config in `pyproject.toml` /
   `.coveragerc` / `conftest.py`.
 - Run a check locally: `poetry run local-check-execution`.
+- Before `chalice local`: `make check-setup NAME=smaht-dev` (or `FILE=path` for an alternate
+  file) writes the untracked `chalicelib_local/check_setup.json`; without NAME/FILE it uses
+  `FOURSIGHT_CHECK_SETUP_NAME` (set it in your local `fs_vars_*`).
 - Deps and versions: `pyproject.toml` (+ `poetry.lock`). Do not hand-edit versions.
 
 ## CI / config conventions
@@ -78,8 +82,11 @@ here, look upstream in `foursight-core`.
   rather than the source of truth.
 - **`.chalice/config.json` is regenerated on deploy** by `deploy.py` /
   `package.py`; the committed copy is a base.
-- Checks are wired to run only if listed in `check_setup.json` with a schedule
-  matching one of the cron groups in `check_schedules.py`.
+- Checks are wired to run only if listed in the account's `check_setups/*.json` with a
+  schedule matching one of the cron groups in `check_schedules.py`. A new check goes in both
+  account files (or in that file's `LEFT_OUT` in `tests/test_check_setups.py`); the test
+  fails otherwise. Deployments copy the file named by 4dn-cloud-infra's config; there is no
+  `chalicelib_smaht/check_setup.json` fallback any more.
 
 ## Maintaining this file
 

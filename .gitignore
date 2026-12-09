@@ -29,3 +29,6 @@ requirements.txt
 
 # Vim
 *.swp
+
+# Resolved check setup for local runs (make check-setup); the tracked files are chalicelib_smaht/check_setups/
+chalicelib_local/
